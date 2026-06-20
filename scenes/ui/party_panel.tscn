@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://party_panel_001"]
+
+; PartyPanel -- overworld party viewer (P key). All UI is built by the script.
+
+[ext_resource type="Script" path="res://scripts/ui/party_panel.gd" id="1_party_panel"]
+
+[node name="PartyPanel" type="CanvasLayer"]
+layer = 14
+script = ExtResource("1_party_panel")

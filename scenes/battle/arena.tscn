@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://arena_001"]
+
+; ============================================================
+; Arena -- circular battle boundary.
+; Spawned by BattleManager at the encounter point.
+; Creatures are clamped in code; this provides visual ring + layer-7 wall.
+;
+; Hierarchy:
+;   Arena         (Node3D, arena.gd)
+;   |- RingMesh   (MeshInstance3D -- flat torus ring, translucent)
+; ============================================================
+
+[ext_resource type="Script" path="res://scripts/battle/arena.gd" id="1_arena_script"]
+
+[sub_resource type="StandardMaterial3D" id="1_ring_mat"]
+albedo_color = Color(0.3, 0.8, 1.0, 0.45)
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+
+[sub_resource type="TorusMesh" id="2_torus"]
+inner_radius = 4.7
+outer_radius = 5.0
+rings = 64
+ring_segments = 16
+
+[node name="Arena" type="Node3D"]
+script = ExtResource("1_arena_script")
+
+[node name="RingMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("2_torus")
+surface_material_override/0 = SubResource("1_ring_mat")

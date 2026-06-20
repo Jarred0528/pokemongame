@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/move_data.gd" id="1_move_data"]
+
+[resource]
+script = ExtResource("1_move_data")
+move_name = "Mud-Slap"
+archetype = 2
+target_shape = 0
+move_type = 9
+category = 1
+base_power = 20
+cast_time = 0.8
+turn_cooldown = 0
+projectile_speed = 10.0
+telegraph_bonus = 0.8
+color = Color(0.6, 0.45, 0.3, 1)

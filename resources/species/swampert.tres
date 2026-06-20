@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="SpeciesData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/species_data.gd" id="1_species_data"]
+[ext_resource type="Resource" path="res://resources/moves/mud_shot.tres" id="2_move0"]
+[ext_resource type="Resource" path="res://resources/moves/take_down.tres" id="3_move1"]
+[ext_resource type="Resource" path="res://resources/moves/earthquake.tres" id="4_move2"]
+[ext_resource type="Resource" path="res://resources/moves/hydro_pump.tres" id="5_move3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/species/swampert.svg" id="9_sprite"]
+
+[resource]
+script = ExtResource("1_species_data")
+species_name = "Swampert"
+species_id = 260
+base_hp = 100
+base_attack = 110
+base_defense = 90
+base_sp_attack = 85
+base_sp_defense = 90
+base_speed = 60
+type_1 = 3
+type_2 = 9
+exp_yield = 241
+growth_rate = 1
+learnset = [{"level": 1, "slot": 0}, {"level": 1, "slot": 1}, {"level": 36, "slot": 2}, {"level": 46, "slot": 3}]
+summon_invul_time = 1.2
+body_color = Color(0.30, 0.48, 0.75, 1)
+sprite_texture = ExtResource("9_sprite")
+move_0 = ExtResource("2_move0")
+move_1 = ExtResource("3_move1")
+move_2 = ExtResource("4_move2")
+move_3 = ExtResource("5_move3")

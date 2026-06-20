@@ -1,0 +1,12 @@
+[gd_scene load_steps=1 format=3 uid="uid://melee_hitbox_001"]
+
+; ============================================================
+; MeleeHitbox -- short-lived point-blank Area3D.
+; setup() called by BattleCreature; script builds its own
+; collision shape and visual at runtime.
+; ============================================================
+
+[ext_resource type="Script" path="res://scripts/battle/melee_hitbox.gd" id="1_melee_script"]
+
+[node name="MeleeHitbox" type="Area3D"]
+script = ExtResource("1_melee_script")

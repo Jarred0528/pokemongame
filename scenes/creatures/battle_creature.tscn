@@ -1,0 +1,58 @@
+[gd_scene load_steps=5 format=3 uid="uid://battle_creature_001"]
+
+; ============================================================
+; BattleCreature -- the controllable combat unit.
+; Shared scene used by both player-side and enemy-side creatures.
+; BattleManager calls initialize_species() after spawn to set stats,
+; colors, and moves.
+;
+; Hierarchy:
+;   BattleCreature  (CharacterBody3D, battle_creature.gd)
+;   |- CollisionShape3D  (CapsuleShape3D)
+;   |- Body              (MeshInstance3D -- colored capsule, placeholder art)
+;   |- HealthComponent   (Node, health_component.gd)
+;   |- MoveSet           (Node, move_set.gd)
+;   |- MoveOrigin        (Marker3D -- projectile spawn point)
+; ============================================================
+
+[ext_resource type="Script" path="res://scripts/creatures/battle_creature.gd" id="1_creature_script"]
+[ext_resource type="Script" path="res://scripts/creatures/health_component.gd" id="2_health_script"]
+[ext_resource type="Script" path="res://scripts/creatures/move_set.gd" id="3_moveset_script"]
+
+[sub_resource type="CapsuleShape3D" id="1_capsule"]
+radius = 0.35
+height = 1.0
+
+[sub_resource type="CapsuleMesh" id="2_capsule_mesh"]
+radius = 0.35
+height = 1.0
+
+[node name="BattleCreature" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 65
+script = ExtResource("1_creature_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("1_capsule")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("2_capsule_mesh")
+
+[node name="SpriteVisual" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+billboard = 1
+shaded = false
+alpha_cut = 1
+pixel_size = 0.006
+visible = false
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health_script")
+
+[node name="MoveSet" type="Node" parent="."]
+script = ExtResource("3_moveset_script")
+
+[node name="MoveOrigin" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)

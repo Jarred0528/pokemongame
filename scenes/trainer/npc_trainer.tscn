@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3 uid="uid://npc_trainer_001"]
+
+; ============================================================
+; NpcTrainer -- overworld rival/trainer NPC (stationary).
+; Battle ONLY by pressing E while standing adjacent (no sight-cone trigger).
+;
+; Hierarchy:
+;   NpcTrainer       (Node3D, npc_trainer.gd)
+;   |- TrainerSprite   (Sprite3D -- rival character; texture/frame set in script)
+;   |- CompanionSprite (Sprite3D -- rival's lead Pokémon; set in script)
+;   |- TrainerBody     (StaticBody3D layer 1 -- blocks the trainer's tile)
+;   |   |- CollisionShape3D
+;   |- CompanionBody   (StaticBody3D layer 1 -- blocks the Pokémon's tile)
+;       |- CollisionShape3D
+; ============================================================
+
+[ext_resource type="Script" path="res://scripts/battle/npc_trainer.gd" id="1_npc_script"]
+[ext_resource type="Resource" path="res://resources/species/combusken.tres" id="2_species"]
+
+[sub_resource type="BoxShape3D" id="1_block"]
+size = Vector3(0.8, 1.4, 0.8)
+
+[node name="NpcTrainer" type="Node3D"]
+script = ExtResource("1_npc_script")
+species_resource = ExtResource("2_species")
+
+[node name="TrainerSprite" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+billboard = 1
+texture_filter = 0
+alpha_cut = 1
+
+[node name="CompanionSprite" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0.5, 0)
+billboard = 1
+texture_filter = 0
+alpha_cut = 1
+
+[node name="TrainerBody" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrainerBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("1_block")
+
+[node name="CompanionBody" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CompanionBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("1_block")

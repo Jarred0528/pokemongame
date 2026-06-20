@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SpeciesData" load_steps=1 format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/species_data.gd" id="1_species_data"]
+
+[resource]
+script = ExtResource("1_species_data")
+species_name = "Training Dummy"
+species_id = 0
+base_hp = 80
+base_attack = 0
+base_defense = 50
+base_speed = 0
+exp_yield = 0
+growth_rate = 0
+learnset = []
+max_hp = 200.0
+speed_stat = 0.0
+attack_stat = 1.0
+defense_stat = 1.0
+cooldown_rate = 1.0
+summon_invul_time = 0.5
+body_color = Color(0.45, 0.38, 0.3, 1)

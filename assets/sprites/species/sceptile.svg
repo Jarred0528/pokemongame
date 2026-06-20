@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Sceptile placeholder: tall lizard, yellow back seeds, frond tail -->
+  <g stroke="#1c3a1c" stroke-width="5" stroke-linejoin="round">
+    <!-- frond tail -->
+    <path d="M 86 196 Q 30 212 18 184 Q 14 166 38 160 Q 30 180 58 182 Q 76 182 90 176 Z" fill="#2e7d4f"/>
+    <path d="M 94 184 Q 48 196 40 172 Q 60 168 80 168 Z" fill="#3fa058"/>
+    <!-- legs -->
+    <path d="M 108 240 L 102 186 L 132 182 L 130 240 Z" fill="#4fbe53"/>
+    <path d="M 162 240 L 154 184 L 182 180 L 180 240 Z" fill="#4fbe53"/>
+    <!-- torso (tall) -->
+    <path d="M 104 196 Q 96 104 140 96 Q 182 90 186 156 Q 190 198 160 204 Q 124 210 104 196 Z" fill="#4fbe53"/>
+    <!-- belly -->
+    <path d="M 116 160 Q 142 150 174 158 L 172 184 Q 142 194 116 186 Z" fill="#c8e85a"/>
+    <!-- back seeds (yellow bumps) -->
+    <circle cx="100" cy="140" r="10" fill="#f8d030"/>
+    <circle cx="98" cy="166" r="9" fill="#f8d030"/>
+    <!-- arms with blades -->
+    <path d="M 96 130 Q 56 122 46 96 Q 76 100 100 116 Z" fill="#3fa058"/>
+    <path d="M 188 128 Q 228 118 238 92 Q 208 96 184 112 Z" fill="#3fa058"/>
+    <!-- head: sharp crest -->
+    <path d="M 110 96 Q 110 56 148 52 Q 184 50 190 80 Q 194 102 168 108 Q 132 114 110 96 Z" fill="#4fbe53"/>
+    <path d="M 156 54 Q 200 24 230 30 Q 212 58 188 70 Z" fill="#2e7d4f"/>
+  </g>
+  <!-- eye -->
+  <ellipse cx="152" cy="80" rx="13" ry="15" fill="#f8d030" stroke="#1c3a1c" stroke-width="4"/>
+  <ellipse cx="154" cy="82" rx="5" ry="10" fill="#1a1a1a"/>
+</svg>

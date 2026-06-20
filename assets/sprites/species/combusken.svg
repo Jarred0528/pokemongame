@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Combusken placeholder: upright fighting chick, orange top / yellow legs -->
+  <g stroke="#6b3210" stroke-width="5" stroke-linejoin="round">
+    <!-- shaggy yellow legs -->
+    <path d="M 100 240 L 96 178 Q 110 168 124 178 L 122 240 Z" fill="#f8d04a"/>
+    <path d="M 158 240 L 150 178 Q 164 168 178 178 L 174 240 Z" fill="#f8d04a"/>
+    <!-- lower feather skirt -->
+    <path d="M 88 188 Q 86 150 136 146 Q 186 144 188 184 Q 160 200 136 198 Q 110 198 88 188 Z" fill="#f8d04a"/>
+    <!-- torso -->
+    <path d="M 98 162 Q 94 100 138 94 Q 180 90 184 150 Q 162 168 138 166 Q 116 166 98 162 Z" fill="#e87a2c"/>
+    <!-- arms with claws -->
+    <path d="M 96 130 Q 62 132 50 116 Q 72 106 100 112 Z" fill="#e87a2c"/>
+    <path d="M 186 128 Q 220 128 232 112 Q 210 102 182 110 Z" fill="#e87a2c"/>
+    <!-- head with crest -->
+    <path d="M 110 98 Q 108 60 140 56 Q 172 54 176 86 Q 178 104 152 108 Q 124 112 110 98 Z" fill="#e87a2c"/>
+    <path d="M 124 58 Q 118 30 134 20 Q 138 42 148 52 Z" fill="#ffd84d"/>
+    <path d="M 148 54 Q 154 28 170 24 Q 164 46 164 58 Z" fill="#ffd84d"/>
+    <!-- beak -->
+    <path d="M 130 88 L 154 88 L 142 102 Z" fill="#f8d04a"/>
+  </g>
+  <!-- eyes -->
+  <ellipse cx="128" cy="78" rx="8" ry="11" fill="#1a1a1a"/>
+  <ellipse cx="160" cy="78" rx="8" ry="11" fill="#1a1a1a"/>
+  <circle cx="131" cy="74" r="3" fill="#ffffff"/>
+  <circle cx="163" cy="74" r="3" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/move_data.gd" id="1_move_data"]
+
+[resource]
+script = ExtResource("1_move_data")
+move_name = "Water Gun"
+archetype = 0
+target_shape = 0
+move_type = 3
+category = 1
+base_power = 40
+cast_time = 0.8
+turn_cooldown = 0
+projectile_speed = 11.0
+color = Color(0.35, 0.6, 0.95, 1)

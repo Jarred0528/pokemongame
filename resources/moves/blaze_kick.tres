@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/move_data.gd" id="1_move_data"]
+
+[resource]
+script = ExtResource("1_move_data")
+move_name = "Blaze Kick"
+archetype = 3
+target_shape = 2
+move_type = 2
+category = 0
+base_power = 85
+cast_time = 1.0
+turn_cooldown = 1
+color = Color(1, 0.25, 0.05, 1)

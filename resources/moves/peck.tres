@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/move_data.gd" id="1_move_data"]
+
+[resource]
+script = ExtResource("1_move_data")
+move_name = "Peck"
+archetype = 3
+target_shape = 2
+move_type = 10
+category = 0
+base_power = 35
+cast_time = 0.8
+turn_cooldown = 0
+color = Color(0.7, 0.6, 0.95, 1)

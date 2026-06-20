@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/move_data.gd" id="1_move_data"]
+
+[resource]
+script = ExtResource("1_move_data")
+move_name = "Mud Shot"
+archetype = 0
+target_shape = 0
+move_type = 9
+category = 1
+base_power = 55
+cast_time = 0.9
+turn_cooldown = 1
+projectile_speed = 11.0
+slow_duration = 2.0
+slow_factor = 0.5
+color = Color(0.55, 0.4, 0.25, 1)

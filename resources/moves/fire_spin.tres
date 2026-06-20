@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/move_data.gd" id="1_move_data"]
+
+[resource]
+script = ExtResource("1_move_data")
+move_name = "Fire Spin"
+archetype = 1
+target_shape = 1
+move_type = 2
+category = 1
+base_power = 35
+cast_time = 1.0
+turn_cooldown = 1
+aoe_radius = 1.6
+aoe_delay = 0.5
+slow_duration = 2.0
+slow_factor = 0.5
+color = Color(1, 0.35, 0.1, 1)

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://starter_select_001"]
+
+; StarterSelect -- starter picker CanvasLayer. All UI is built by the script.
+
+[ext_resource type="Script" path="res://scripts/ui/starter_select.gd" id="1_starter_select"]
+
+[node name="StarterSelect" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_starter_select")

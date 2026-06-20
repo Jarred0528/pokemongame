@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://trainer_battle_001"]
+
+; ============================================================
+; TrainerBattle -- player avatar during battle.
+; Orbits outside the arena ring. Cannot enter arena.
+;
+; Hierarchy:
+;   TrainerBattle  (CharacterBody3D, trainer_battle.gd)
+;   |- CollisionShape3D
+;   |- Body        (MeshInstance3D -- blue capsule, placeholder)
+; ============================================================
+
+[ext_resource type="Script" path="res://scripts/battle/trainer_battle.gd" id="1_trainer_script"]
+
+[sub_resource type="CapsuleShape3D" id="1_capsule"]
+radius = 0.3
+height = 0.9
+
+[sub_resource type="CapsuleMesh" id="2_capsule_mesh"]
+radius = 0.3
+height = 0.9
+
+[sub_resource type="StandardMaterial3D" id="3_trainer_mat"]
+albedo_color = Color(0.15, 0.4, 0.85, 1)
+
+[node name="TrainerBattle" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_trainer_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("1_capsule")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("2_capsule_mesh")
+surface_material_override/0 = SubResource("3_trainer_mat")

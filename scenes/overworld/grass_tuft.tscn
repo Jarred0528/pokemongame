@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://cgrasstuft0001"]
+
+; ============================================================
+; GrassTuft -- a swaying tall-grass billboard. Decorative only.
+; Texture is the 3-frame sway sheet (tools/_make_grass_sway.gd);
+; grass_tuft.gd drives frame swaps from a sine wave with a random
+; per-instance phase. GrassField scatters many of these.
+; ============================================================
+
+[ext_resource type="Script" path="res://scripts/overworld/grass_tuft.gd" id="1_grass_tuft"]
+[ext_resource type="Texture2D" uid="uid://bva12qgb8i2fr" path="res://assets/sprites/sheets/Grass_sway.png" id="2_grass_tex"]
+
+[node name="GrassTuft" type="Sprite3D"]
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+modulate = Color(0.72, 0.77, 0.72, 1)
+pixel_size = 0.007
+texture = ExtResource("2_grass_tex")
+hframes = 3
+script = ExtResource("1_grass_tuft")

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="SpeciesData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/species_data.gd" id="1_species_data"]
+[ext_resource type="Resource" path="res://resources/moves/pound.tres" id="2_move0"]
+[ext_resource type="Resource" path="res://resources/moves/absorb.tres" id="3_move1"]
+[ext_resource type="Resource" path="res://resources/moves/quick_attack.tres" id="4_move2"]
+[ext_resource type="Resource" path="res://resources/moves/mega_drain.tres" id="5_move3"]
+[ext_resource type="Resource" path="res://resources/species/grovyle.tres" id="6_evo"]
+[ext_resource type="Texture2D" uid="uid://cdl4fmj5g6ckh" path="res://assets/sprites/sheets/Treecko_dir.png" id="9_sprite"]
+
+[resource]
+script = ExtResource("1_species_data")
+species_name = "Treecko"
+species_id = 252
+base_hp = 40
+base_attack = 45
+base_defense = 35
+base_sp_attack = 65
+base_sp_defense = 55
+base_speed = 70
+type_1 = 4
+type_2 = 0
+exp_yield = 62
+growth_rate = 1
+evolves_into = ExtResource("6_evo")
+evolve_level = 16
+learnset = [{"level": 1, "slot": 0}, {"level": 6, "slot": 1}, {"level": 11, "slot": 2}, {"level": 13, "slot": 3}]
+summon_invul_time = 1.2
+body_color = Color(0.36, 0.76, 0.36, 1)
+sprite_texture = ExtResource("9_sprite")
+move_0 = ExtResource("2_move0")
+move_1 = ExtResource("3_move1")
+move_2 = ExtResource("4_move2")
+move_3 = ExtResource("5_move3")

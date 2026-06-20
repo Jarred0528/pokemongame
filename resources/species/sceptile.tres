@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="SpeciesData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/species_data.gd" id="1_species_data"]
+[ext_resource type="Resource" path="res://resources/moves/quick_attack.tres" id="2_move0"]
+[ext_resource type="Resource" path="res://resources/moves/giga_drain.tres" id="3_move1"]
+[ext_resource type="Resource" path="res://resources/moves/leaf_blade.tres" id="4_move2"]
+[ext_resource type="Resource" path="res://resources/moves/leaf_storm.tres" id="5_move3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/species/sceptile.svg" id="9_sprite"]
+
+[resource]
+script = ExtResource("1_species_data")
+species_name = "Sceptile"
+species_id = 254
+base_hp = 70
+base_attack = 85
+base_defense = 65
+base_sp_attack = 105
+base_sp_defense = 85
+base_speed = 120
+type_1 = 4
+type_2 = 0
+exp_yield = 239
+growth_rate = 1
+learnset = [{"level": 1, "slot": 0}, {"level": 1, "slot": 1}, {"level": 1, "slot": 2}, {"level": 36, "slot": 3}]
+summon_invul_time = 1.2
+body_color = Color(0.40, 0.78, 0.35, 1)
+sprite_texture = ExtResource("9_sprite")
+move_0 = ExtResource("2_move0")
+move_1 = ExtResource("3_move1")
+move_2 = ExtResource("4_move2")
+move_3 = ExtResource("5_move3")

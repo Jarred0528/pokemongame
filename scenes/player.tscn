@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cvumxc5s1nnxk"]
+
+[ext_resource type="Script" uid="uid://bohnnlkjdpasj" path="res://scripts/player_controller.gd" id="1_player_script"]
+[ext_resource type="Texture2D" uid="uid://fa4hnvnqieb2" path="res://assets/sprites/sheets/PlayerCharacter_grid.png" id="2_player_tex"]
+[ext_resource type="Texture2D" uid="uid://dkoi6n5b5jsd2" path="res://assets/sprites/sheets/PlayerThrow_grid.png" id="3_throw_tex"]
+[ext_resource type="Script" uid="uid://d4l4iyfdbx6jg" path="res://scripts/overworld/ball_thrower.gd" id="4_ball_thrower"]
+[ext_resource type="Script" path="res://scripts/overworld/overworld_move.gd" id="5_overworld_move"]
+
+[sub_resource type="BoxShape3D" id="1_shape_player"]
+size = Vector3(0.6, 1, 0.6)
+
+[node name="Player" type="CharacterBody3D" unique_id=2138256119 groups=["player"]]
+collision_layer = 2
+script = ExtResource("1_player_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=700626551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("1_shape_player")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=286837840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+pixel_size = 0.011
+billboard = 1
+alpha_cut = 2
+texture_filter = 0
+texture = ExtResource("2_player_tex")
+hframes = 3
+vframes = 6
+
+[node name="ThrowSprite" type="Sprite3D" parent="." unique_id=746650597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5635, 0)
+visible = false
+pixel_size = 0.011
+billboard = 1
+alpha_cut = 2
+texture_filter = 0
+texture = ExtResource("3_throw_tex")
+hframes = 5
+
+[node name="BallThrower" type="Node3D" parent="." unique_id=1420561522]
+script = ExtResource("4_ball_thrower")
+
+[node name="OverworldMove" type="Node3D" parent="."]
+script = ExtResource("5_overworld_move")

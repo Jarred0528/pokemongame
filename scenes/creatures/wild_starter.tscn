@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://wild_starter_001"]
+
+; ============================================================
+; WildStarter -- generic overworld wild encounter NPC.
+; No species baked in: GrassSpawner assigns species_resource at
+; spawn time from GameState.get_wild_species(). The body capsule
+; tints to the species color in wild_encounter.gd._ready.
+;
+; Hierarchy:
+;   WildStarter    (Node3D, wild_encounter.gd)
+;   |- Body        (MeshInstance3D -- capsule, tinted at runtime)
+;   |- TriggerZone (Area3D, layer=256/bit8, mask=2 player layer)
+;        |- TriggerShape (CollisionShape3D)
+; ============================================================
+
+[ext_resource type="Script" path="res://scripts/battle/wild_encounter.gd" id="1_wild_script"]
+
+[sub_resource type="CapsuleMesh" id="1_capsule_mesh"]
+radius = 0.3
+height = 0.8
+
+[sub_resource type="SphereShape3D" id="3_trigger_shape"]
+radius = 1.2
+
+[node name="WildStarter" type="Node3D"]
+script = ExtResource("1_wild_script")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("1_capsule_mesh")
+
+[node name="SpriteVisual" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+billboard = 1
+shaded = false
+alpha_cut = 1
+pixel_size = 0.0045
+visible = false
+
+[node name="TriggerZone" type="Area3D" parent="."]
+collision_layer = 256
+collision_mask = 2
+
+[node name="TriggerShape" type="CollisionShape3D" parent="TriggerZone"]
+shape = SubResource("3_trigger_shape")

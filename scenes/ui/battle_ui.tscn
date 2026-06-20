@@ -1,0 +1,456 @@
+[gd_scene load_steps=26 format=3 uid="uid://battle_ui_001"]
+
+; ============================================================
+; BattleUI -- in-battle HUD with Pokémon-style command menu.
+;
+; New hierarchy vs previous version:
+;   MoveSlotsPanel REMOVED.
+;   CommandMenu (2x2 grid)  added -- bottom-right, PLAYER_CHOICE root menu.
+;   BattleSubmenu (VBox)    added -- replaces CommandMenu when BATTLE selected.
+;   PkmnSubmenu   (VBox)    added -- replaces CommandMenu when PKMN selected.
+;   BagSubmenu    (VBox)    added -- replaces CommandMenu when BAG selected.
+;
+; Preserved unchanged:
+;   PlayerHPPanel, EnemyHPPanel, TurnLabel, TelegraphBar,
+;   DefensePrompt, DefenseResultLabel, PartyPanel, StateLabel.
+; ============================================================
+
+[ext_resource type="Script" path="res://scripts/battle/battle_ui.gd" id="1_ui_script"]
+
+; ---- StyleBoxes -------------------------------------------------------
+[sub_resource type="StyleBoxFlat" id="1_panel_dark"]
+bg_color = Color(0.08, 0.08, 0.12, 0.88)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_right = 10.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="2_panel_submenu"]
+bg_color = Color(0.06, 0.08, 0.14, 0.92)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 10.0
+content_margin_right = 10.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+; ---- LabelSettings -------------------------------------------------------
+[sub_resource type="LabelSettings" id="3_name_font"]
+font_size = 16
+font_color = Color(1, 1, 1, 1)
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_offset = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="5_state_font"]
+font_size = 32
+font_color = Color(1, 1, 0.2, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2, 2)
+shadow_size = 3
+
+[sub_resource type="LabelSettings" id="14_turn_font"]
+font_size = 18
+font_color = Color(0.9, 0.95, 1.0, 1)
+shadow_color = Color(0, 0, 0, 0.9)
+shadow_offset = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="15_defense_prompt_font"]
+font_size = 20
+font_color = Color(1.0, 0.85, 0.2, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="16_defense_result_font"]
+font_size = 38
+font_color = Color(0.3, 1.0, 0.4, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2, 2)
+shadow_size = 4
+
+; ---- Level label font (small, right-aligned) ------------------------------
+[sub_resource type="LabelSettings" id="23_lv_font"]
+font_size = 13
+font_color = Color(0.85, 0.85, 0.85, 1)
+shadow_color = Color(0, 0, 0, 0.7)
+shadow_offset = Vector2(1, 1)
+
+; ---- EXP bar fill style (thin blue bar) -----------------------------------
+[sub_resource type="StyleBoxFlat" id="24_exp_fill"]
+bg_color = Color(0.18, 0.45, 0.95, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[sub_resource type="StyleBoxFlat" id="25_exp_bg"]
+bg_color = Color(0.12, 0.12, 0.20, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[sub_resource type="Theme" id="26_exp_theme"]
+ProgressBar/styles/fill = SubResource("24_exp_fill")
+ProgressBar/styles/background = SubResource("25_exp_bg")
+
+; ---- HP bar styles --------------------------------------------------------
+[sub_resource type="StyleBoxFlat" id="6_bar_fill"]
+bg_color = Color(0.18, 0.82, 0.18, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[sub_resource type="StyleBoxFlat" id="7_bar_bg"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+; ---- Telegraph bar styles -------------------------------------------------
+[sub_resource type="StyleBoxFlat" id="18_telegraph_fill"]
+bg_color = Color(0.95, 0.35, 0.10, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[sub_resource type="StyleBoxFlat" id="19_telegraph_bg"]
+bg_color = Color(0.18, 0.10, 0.10, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+; ---- Themes ---------------------------------------------------------------
+[sub_resource type="Theme" id="9_hp_theme"]
+ProgressBar/styles/fill = SubResource("6_bar_fill")
+ProgressBar/styles/background = SubResource("7_bar_bg")
+
+[sub_resource type="Theme" id="20_telegraph_theme"]
+ProgressBar/styles/fill = SubResource("18_telegraph_fill")
+ProgressBar/styles/background = SubResource("19_telegraph_bg")
+
+[sub_resource type="Theme" id="10_panel_theme"]
+PanelContainer/styles/panel = SubResource("1_panel_dark")
+
+[sub_resource type="Theme" id="21_submenu_theme"]
+PanelContainer/styles/panel = SubResource("2_panel_submenu")
+
+; ---- Button normal/hover/pressed StyleBoxes for root command buttons ------
+[sub_resource type="StyleBoxFlat" id="22_btn_normal"]
+bg_color = Color(0.14, 0.14, 0.22, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+content_margin_left = 6.0
+content_margin_right = 6.0
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+
+; ===========================================================
+; SCENE NODES
+; ===========================================================
+
+[node name="BattleUI" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_ui_script")
+
+; ---- Player HP panel (top-left) ------------------------------------------
+[node name="PlayerHPPanel" type="PanelContainer" parent="."]
+theme = SubResource("10_panel_theme")
+anchors_preset = 1
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 220.0
+offset_bottom = 80.0
+
+[node name="VBox" type="VBoxContainer" parent="PlayerHPPanel"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="PlayerHPPanel/VBox"]
+layout_mode = 2
+text = "Charmander"
+label_settings = SubResource("3_name_font")
+
+[node name="HPBar" type="ProgressBar" parent="PlayerHPPanel/VBox"]
+layout_mode = 2
+theme = SubResource("9_hp_theme")
+custom_minimum_size = Vector2(190, 14)
+min_value = 0.0
+max_value = 110.0
+value = 110.0
+show_percentage = false
+
+[node name="LvLabel" type="Label" parent="PlayerHPPanel/VBox"]
+layout_mode = 2
+label_settings = SubResource("23_lv_font")
+text = "Lv 5"
+horizontal_alignment = 2
+
+[node name="ExpBar" type="ProgressBar" parent="PlayerHPPanel/VBox"]
+layout_mode = 2
+theme = SubResource("26_exp_theme")
+custom_minimum_size = Vector2(190, 6)
+min_value = 0.0
+max_value = 1.0
+value = 0.0
+show_percentage = false
+
+; ---- Enemy HP panel (top-right) ------------------------------------------
+[node name="EnemyHPPanel" type="PanelContainer" parent="."]
+theme = SubResource("10_panel_theme")
+anchors_preset = 3
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -220.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 80.0
+
+[node name="VBox" type="VBoxContainer" parent="EnemyHPPanel"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="EnemyHPPanel/VBox"]
+layout_mode = 2
+text = "Enemy"
+label_settings = SubResource("3_name_font")
+
+[node name="HPBar" type="ProgressBar" parent="EnemyHPPanel/VBox"]
+layout_mode = 2
+theme = SubResource("9_hp_theme")
+custom_minimum_size = Vector2(190, 14)
+min_value = 0.0
+max_value = 80.0
+value = 80.0
+show_percentage = false
+
+[node name="LvLabel" type="Label" parent="EnemyHPPanel/VBox"]
+layout_mode = 2
+label_settings = SubResource("23_lv_font")
+text = "Lv 3"
+horizontal_alignment = 2
+
+; ---- Turn indicator (top-center) -----------------------------------------
+[node name="TurnLabel" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_left = -320.0
+offset_top = 14.0
+offset_right = 320.0
+offset_bottom = 44.0
+label_settings = SubResource("14_turn_font")
+horizontal_alignment = 1
+vertical_alignment = 1
+visible = false
+text = ""
+
+; ---- Telegraph countdown bar ---------------------------------------------
+[node name="TelegraphBar" type="ProgressBar" parent="."]
+theme = SubResource("20_telegraph_theme")
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_left = -240.0
+offset_top = 50.0
+offset_right = 240.0
+offset_bottom = 66.0
+min_value = 0.0
+max_value = 1.0
+value = 1.0
+show_percentage = false
+visible = false
+
+; ---- Defense prompt (center) ---------------------------------------------
+[node name="DefensePrompt" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = 40.0
+offset_right = 260.0
+offset_bottom = 80.0
+label_settings = SubResource("15_defense_prompt_font")
+horizontal_alignment = 1
+vertical_alignment = 1
+visible = false
+text = "Space  DODGE    F  PARRY"
+
+; ---- Defense result label (center) ---------------------------------------
+[node name="DefenseResultLabel" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -20.0
+offset_right = 200.0
+offset_bottom = 50.0
+label_settings = SubResource("16_defense_result_font")
+horizontal_alignment = 1
+vertical_alignment = 1
+visible = false
+text = ""
+
+; ============================================================
+; COMMAND MENU -- bottom-right, 2x2 grid
+;   [BATTLE] [BAG ]
+;   [PKMN  ] [RUN ]
+; ============================================================
+[node name="CommandMenu" type="PanelContainer" parent="."]
+theme = SubResource("10_panel_theme")
+anchors_preset = 4
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -230.0
+offset_top = -140.0
+offset_right = -10.0
+offset_bottom = -10.0
+visible = false
+
+[node name="Grid" type="GridContainer" parent="CommandMenu"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="BtnBattle" type="Button" parent="CommandMenu/Grid"]
+layout_mode = 2
+custom_minimum_size = Vector2(96, 48)
+text = "BATTLE"
+theme_override_styles/normal = SubResource("22_btn_normal")
+
+[node name="BtnBag" type="Button" parent="CommandMenu/Grid"]
+layout_mode = 2
+custom_minimum_size = Vector2(96, 48)
+text = "BAG"
+theme_override_styles/normal = SubResource("22_btn_normal")
+
+[node name="BtnPkmn" type="Button" parent="CommandMenu/Grid"]
+layout_mode = 2
+custom_minimum_size = Vector2(96, 48)
+text = "PKMN"
+theme_override_styles/normal = SubResource("22_btn_normal")
+
+[node name="BtnRun" type="Button" parent="CommandMenu/Grid"]
+layout_mode = 2
+custom_minimum_size = Vector2(96, 48)
+text = "RUN"
+theme_override_styles/normal = SubResource("22_btn_normal")
+
+; ============================================================
+; BATTLE SUBMENU -- replaces CommandMenu, lists moves
+; Buttons are created dynamically by BattleUI._open_battle_submenu()
+; ============================================================
+[node name="BattleSubmenu" type="PanelContainer" parent="."]
+theme = SubResource("21_submenu_theme")
+anchors_preset = 4
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -370.0
+offset_top = -210.0
+offset_right = -10.0
+offset_bottom = -10.0
+visible = false
+
+[node name="VBox" type="VBoxContainer" parent="BattleSubmenu"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+; ============================================================
+; PKMN SUBMENU -- lists party, select to switch
+; Buttons created dynamically by BattleUI._open_pkmn_submenu()
+; ============================================================
+[node name="PkmnSubmenu" type="PanelContainer" parent="."]
+theme = SubResource("21_submenu_theme")
+anchors_preset = 4
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -240.0
+offset_right = -10.0
+offset_bottom = -10.0
+visible = false
+
+[node name="VBox" type="VBoxContainer" parent="PkmnSubmenu"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+; ============================================================
+; BAG SUBMENU -- item buttons built dynamically at runtime
+; ============================================================
+[node name="BagSubmenu" type="PanelContainer" parent="."]
+theme = SubResource("21_submenu_theme")
+anchors_preset = 4
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -150.0
+offset_right = -10.0
+offset_bottom = -10.0
+visible = false
+
+[node name="VBox" type="VBoxContainer" parent="BagSubmenu"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+; ---- Party indicator strip (bottom-left) ----------------------------------
+[node name="PartyPanel" type="PanelContainer" parent="."]
+theme = SubResource("10_panel_theme")
+anchors_preset = 6
+anchor_left = 0.0
+anchor_right = 0.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -82.0
+offset_right = 180.0
+offset_bottom = -10.0
+
+[node name="HBox" type="HBoxContainer" parent="PartyPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+; ---- State label (screen center, message overlay) -----------------------
+[node name="StateLabel" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -40.0
+offset_right = 200.0
+offset_bottom = 40.0
+label_settings = SubResource("5_state_font")
+horizontal_alignment = 1
+vertical_alignment = 1
+visible = false
+text = ""

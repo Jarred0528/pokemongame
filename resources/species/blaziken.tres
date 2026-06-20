@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="SpeciesData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/species_data.gd" id="1_species_data"]
+[ext_resource type="Resource" path="res://resources/moves/double_kick.tres" id="2_move0"]
+[ext_resource type="Resource" path="res://resources/moves/fire_punch.tres" id="3_move1"]
+[ext_resource type="Resource" path="res://resources/moves/blaze_kick.tres" id="4_move2"]
+[ext_resource type="Resource" path="res://resources/moves/sky_uppercut.tres" id="5_move3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/species/blaziken.svg" id="9_sprite"]
+
+[resource]
+script = ExtResource("1_species_data")
+species_name = "Blaziken"
+species_id = 257
+base_hp = 80
+base_attack = 120
+base_defense = 70
+base_sp_attack = 110
+base_sp_defense = 70
+base_speed = 80
+type_1 = 2
+type_2 = 7
+exp_yield = 239
+growth_rate = 1
+learnset = [{"level": 1, "slot": 0}, {"level": 1, "slot": 1}, {"level": 36, "slot": 2}, {"level": 45, "slot": 3}]
+summon_invul_time = 1.2
+body_color = Color(0.85, 0.27, 0.17, 1)
+sprite_texture = ExtResource("9_sprite")
+move_0 = ExtResource("2_move0")
+move_1 = ExtResource("3_move1")
+move_2 = ExtResource("4_move2")
+move_3 = ExtResource("5_move3")

@@ -1,0 +1,6 @@
+[gd_scene load_steps=1 format=3 uid="uid://poke_ball_001"]
+
+[ext_resource type="Script" path="res://scripts/battle/poke_ball.gd" id="1_pokeball"]
+
+[node name="PokeBall" type="Node3D"]
+script = ExtResource("1_pokeball")

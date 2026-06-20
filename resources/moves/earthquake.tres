@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/move_data.gd" id="1_move_data"]
+
+[resource]
+script = ExtResource("1_move_data")
+move_name = "Earthquake"
+archetype = 1
+target_shape = 1
+move_type = 9
+category = 0
+base_power = 100
+cast_time = 1.3
+turn_cooldown = 2
+aoe_radius = 2.5
+aoe_delay = 0.6
+color = Color(0.65, 0.5, 0.3, 1)

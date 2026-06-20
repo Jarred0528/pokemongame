@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Grovyle placeholder: swept leaf crest + arm leaf blades -->
+  <g stroke="#1c3a1c" stroke-width="5" stroke-linejoin="round">
+    <!-- tail leaves -->
+    <path d="M 92 188 Q 36 200 28 168 Q 24 146 52 142 Q 44 164 70 168 Q 86 170 98 166 Z" fill="#2e7d4f"/>
+    <!-- legs -->
+    <path d="M 102 236 L 96 192 L 126 188 L 124 236 Z" fill="#3fa058"/>
+    <path d="M 158 236 L 150 190 L 178 186 L 176 236 Z" fill="#3fa058"/>
+    <!-- torso -->
+    <path d="M 100 200 Q 92 130 136 122 Q 178 116 182 168 Q 184 200 158 206 Q 122 212 100 200 Z" fill="#3fa058"/>
+    <!-- belly band -->
+    <path d="M 110 170 Q 138 158 172 168 L 170 188 Q 138 198 110 190 Z" fill="#d84848"/>
+    <!-- arm leaf blades -->
+    <path d="M 92 150 Q 50 140 40 112 Q 70 116 96 132 Z" fill="#7ccb5a"/>
+    <path d="M 184 148 Q 226 136 234 108 Q 204 114 180 130 Z" fill="#7ccb5a"/>
+    <!-- head with swept-back crest -->
+    <path d="M 104 116 Q 104 74 142 70 Q 178 68 184 100 Q 188 122 162 128 Q 126 134 104 116 Z" fill="#3fa058"/>
+    <path d="M 150 72 Q 196 40 232 48 Q 212 76 186 88 Z" fill="#7ccb5a"/>
+  </g>
+  <!-- eye -->
+  <ellipse cx="146" cy="98" rx="14" ry="16" fill="#f8d030" stroke="#1c3a1c" stroke-width="4"/>
+  <ellipse cx="148" cy="100" rx="5" ry="11" fill="#1a1a1a"/>
+</svg>

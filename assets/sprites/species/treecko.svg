@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Treecko placeholder: big head + curled leaf tail, Emerald greens -->
+  <g stroke="#1c3a1c" stroke-width="5" stroke-linejoin="round">
+    <!-- tail: thick curled wedge sweeping left -->
+    <path d="M 96 170 Q 30 180 24 130 Q 20 90 56 86 Q 40 120 62 134 Q 84 146 100 142 Z" fill="#2e7d4f"/>
+    <!-- legs -->
+    <ellipse cx="104" cy="212" rx="22" ry="20" fill="#58c04a"/>
+    <ellipse cx="156" cy="212" rx="22" ry="20" fill="#58c04a"/>
+    <!-- belly / lower body -->
+    <ellipse cx="130" cy="178" rx="34" ry="40" fill="#d84848"/>
+    <!-- torso -->
+    <ellipse cx="130" cy="160" rx="36" ry="34" fill="#58c04a"/>
+    <!-- head: oversized rounded wedge -->
+    <path d="M 70 96 Q 70 44 130 42 Q 196 40 198 92 Q 198 124 162 132 Q 120 140 92 128 Q 70 118 70 96 Z" fill="#58c04a"/>
+    <!-- head crest bumps -->
+    <path d="M 96 50 Q 104 30 122 42" fill="none"/>
+    <path d="M 140 42 Q 152 26 166 44" fill="none"/>
+  </g>
+  <!-- eyes: big yellow with dark slit -->
+  <ellipse cx="104" cy="92" rx="20" ry="24" fill="#f8d030" stroke="#1c3a1c" stroke-width="4"/>
+  <ellipse cx="170" cy="90" rx="18" ry="22" fill="#f8d030" stroke="#1c3a1c" stroke-width="4"/>
+  <ellipse cx="106" cy="94" rx="6" ry="16" fill="#1a1a1a"/>
+  <ellipse cx="168" cy="92" rx="5" ry="14" fill="#1a1a1a"/>
+</svg>

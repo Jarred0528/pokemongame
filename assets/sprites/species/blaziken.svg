@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Blaziken placeholder: tall red fighter, cream mane, flame wrists -->
+  <g stroke="#5a1810" stroke-width="5" stroke-linejoin="round">
+    <!-- strong legs -->
+    <path d="M 96 240 L 92 172 Q 108 162 124 172 L 120 240 Z" fill="#d9442b"/>
+    <path d="M 160 240 L 152 172 Q 168 162 184 172 L 178 240 Z" fill="#d9442b"/>
+    <!-- shaggy thigh feathers -->
+    <path d="M 86 184 Q 84 152 110 150 L 112 178 Q 98 188 86 184 Z" fill="#f0e0b8"/>
+    <path d="M 190 182 Q 192 150 166 148 L 164 176 Q 178 186 190 182 Z" fill="#f0e0b8"/>
+    <!-- torso -->
+    <path d="M 100 172 Q 92 96 140 90 Q 186 86 182 162 Q 158 178 138 176 Q 116 176 100 172 Z" fill="#d9442b"/>
+    <!-- flame wrists -->
+    <path d="M 92 134 Q 56 142 42 126 Q 52 112 74 112 Q 64 100 74 88 Q 90 102 98 118 Z" fill="#f8a030"/>
+    <path d="M 190 132 Q 226 138 240 122 Q 230 108 208 110 Q 218 96 208 86 Q 192 100 184 116 Z" fill="#f8a030"/>
+    <!-- cream mane around head/shoulders -->
+    <path d="M 104 110 Q 96 64 140 58 Q 184 54 180 104 Q 192 112 188 126 Q 166 138 140 136 Q 112 136 96 124 Q 94 114 104 110 Z" fill="#f0e0b8"/>
+    <!-- red head/face over mane -->
+    <path d="M 116 96 Q 114 64 142 60 Q 170 58 172 88 Q 172 104 150 108 Q 128 110 116 96 Z" fill="#d9442b"/>
+    <!-- head crest "V" -->
+    <path d="M 118 62 Q 106 38 116 24 Q 126 44 134 54 Z" fill="#d9442b"/>
+    <path d="M 162 60 Q 172 36 164 22 Q 154 42 148 52 Z" fill="#d9442b"/>
+    <!-- beak -->
+    <path d="M 132 92 L 156 92 L 144 106 Z" fill="#b8a888"/>
+  </g>
+  <!-- fierce yellow eyes -->
+  <path d="M 120 76 L 140 80 L 122 88 Z" fill="#f8d030" stroke="#5a1810" stroke-width="3"/>
+  <path d="M 168 76 L 148 80 L 166 88 Z" fill="#f8d030" stroke="#5a1810" stroke-width="3"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Mudkip placeholder: round blue body, head fin, orange star gills -->
+  <g stroke="#1c3050" stroke-width="5" stroke-linejoin="round">
+    <!-- tail fin -->
+    <path d="M 76 168 Q 36 150 36 116 Q 64 124 84 148 Z" fill="#d8f0f8"/>
+    <!-- stubby legs -->
+    <ellipse cx="106" cy="216" rx="20" ry="18" fill="#6cb8e0"/>
+    <ellipse cx="158" cy="216" rx="20" ry="18" fill="#6cb8e0"/>
+    <!-- body -->
+    <ellipse cx="132" cy="172" rx="56" ry="48" fill="#6cb8e0"/>
+    <!-- pale belly -->
+    <ellipse cx="132" cy="198" rx="38" ry="24" fill="#d8f0f8"/>
+    <!-- big head -->
+    <path d="M 76 110 Q 76 60 132 58 Q 190 56 190 106 Q 190 136 152 142 Q 108 148 86 134 Q 76 126 76 110 Z" fill="#6cb8e0"/>
+    <!-- head fin -->
+    <path d="M 118 60 Q 116 18 134 10 Q 152 20 148 60 Q 134 52 118 60 Z" fill="#88d0e8"/>
+    <!-- orange star gills -->
+    <path d="M 72 118 L 56 106 L 70 104 L 60 90 L 78 98 L 78 82 L 88 100 Q 80 110 72 118 Z" fill="#f08030"/>
+    <path d="M 194 116 L 210 104 L 196 102 L 206 88 L 188 96 L 188 80 L 178 98 Q 186 108 194 116 Z" fill="#f08030"/>
+  </g>
+  <!-- eyes -->
+  <ellipse cx="106" cy="100" rx="12" ry="15" fill="#1a1a1a"/>
+  <ellipse cx="160" cy="100" rx="12" ry="15" fill="#1a1a1a"/>
+  <circle cx="110" cy="95" r="4" fill="#ffffff"/>
+  <circle cx="164" cy="95" r="4" fill="#ffffff"/>
+  <!-- mouth -->
+  <path d="M 116 128 Q 132 136 150 128" fill="none" stroke="#1c3050" stroke-width="4" stroke-linecap="round"/>
+</svg>

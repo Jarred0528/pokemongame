@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3 uid="uid://birch_bag_001"]
+
+; ============================================================
+; BirchBag -- Birch's bag prop. Press E nearby to pick a starter.
+;
+; Hierarchy:
+;   BirchBag     (Node3D, birch_bag.gd)
+;   |- Body      (MeshInstance3D -- brown bag placeholder)
+;   |- HintLabel (Label3D)
+; ============================================================
+
+[ext_resource type="Script" path="res://scripts/overworld/birch_bag.gd" id="1_birch_bag"]
+
+[sub_resource type="SphereMesh" id="1_bag_mesh"]
+radius = 0.35
+height = 0.55
+
+[sub_resource type="StandardMaterial3D" id="2_bag_mat"]
+albedo_color = Color(0.52, 0.36, 0.2, 1)
+
+[node name="BirchBag" type="Node3D"]
+script = ExtResource("1_birch_bag")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+mesh = SubResource("1_bag_mesh")
+surface_material_override/0 = SubResource("2_bag_mat")
+
+[node name="HintLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+billboard = 1
+text = "Pick a Pokemon! (E)"
+font_size = 48
+pixel_size = 0.008
+modulate = Color(1, 0.95, 0.6, 1)
+outline_size = 10

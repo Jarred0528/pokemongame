@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MoveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/move_data.gd" id="1_move_data"]
+
+[resource]
+script = ExtResource("1_move_data")
+move_name = "Hydro Pump"
+archetype = 1
+target_shape = 0
+move_type = 3
+category = 1
+base_power = 110
+cast_time = 1.2
+turn_cooldown = 2
+projectile_speed = 16.0
+color = Color(0.2, 0.5, 1, 1)

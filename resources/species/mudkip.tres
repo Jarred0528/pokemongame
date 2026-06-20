@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="SpeciesData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/species_data.gd" id="1_species_data"]
+[ext_resource type="Resource" path="res://resources/moves/tackle.tres" id="2_move0"]
+[ext_resource type="Resource" path="res://resources/moves/mud_slap.tres" id="3_move1"]
+[ext_resource type="Resource" path="res://resources/moves/water_gun.tres" id="4_move2"]
+[ext_resource type="Resource" path="res://resources/moves/take_down.tres" id="5_move3"]
+[ext_resource type="Resource" path="res://resources/species/marshtomp.tres" id="6_evo"]
+[ext_resource type="Texture2D" uid="uid://byhuf7h0rkre7" path="res://assets/sprites/sheets/Mudkip_dir.png" id="9_sprite"]
+
+[resource]
+script = ExtResource("1_species_data")
+species_name = "Mudkip"
+species_id = 258
+base_hp = 50
+base_attack = 70
+base_defense = 50
+base_sp_attack = 50
+base_sp_defense = 50
+base_speed = 40
+type_1 = 3
+type_2 = 0
+exp_yield = 62
+growth_rate = 1
+evolves_into = ExtResource("6_evo")
+evolve_level = 16
+learnset = [{"level": 1, "slot": 0}, {"level": 6, "slot": 1}, {"level": 10, "slot": 2}, {"level": 15, "slot": 3}]
+summon_invul_time = 1.2
+body_color = Color(0.44, 0.66, 0.86, 1)
+sprite_texture = ExtResource("9_sprite")
+move_0 = ExtResource("2_move0")
+move_1 = ExtResource("3_move1")
+move_2 = ExtResource("4_move2")
+move_3 = ExtResource("5_move3")

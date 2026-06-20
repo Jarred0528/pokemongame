@@ -1,0 +1,12 @@
+[gd_scene load_steps=1 format=3 uid="uid://aoe_hitbox_001"]
+
+; ============================================================
+; AoeHitbox -- Area3D expanding circle hitbox.
+; setup() called by BattleCreature; script builds its own
+; collision shape and visual at runtime.
+; ============================================================
+
+[ext_resource type="Script" path="res://scripts/battle/aoe_hitbox.gd" id="1_aoe_script"]
+
+[node name="AoeHitbox" type="Area3D"]
+script = ExtResource("1_aoe_script")

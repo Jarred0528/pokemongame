@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Swampert placeholder: bulky deep-blue, twin head fins, big arms -->
+  <g stroke="#142840" stroke-width="5" stroke-linejoin="round">
+    <!-- tail fin -->
+    <path d="M 78 196 Q 34 192 26 158 Q 58 158 86 178 Z" fill="#88d0e8"/>
+    <!-- thick legs -->
+    <path d="M 96 240 L 92 192 L 126 188 L 124 240 Z" fill="#4888b8"/>
+    <path d="M 162 240 L 156 190 L 190 186 L 186 240 Z" fill="#4888b8"/>
+    <!-- bulky torso -->
+    <path d="M 90 200 Q 78 122 140 116 Q 200 110 198 180 Q 198 206 158 210 Q 114 214 90 200 Z" fill="#4888b8"/>
+    <!-- grey belly plate -->
+    <path d="M 108 158 Q 142 146 184 158 L 182 198 Q 142 210 108 198 Z" fill="#c8d8d8"/>
+    <!-- massive arms -->
+    <path d="M 88 156 Q 46 162 32 140 Q 50 122 84 130 Q 92 142 88 156 Z" fill="#4888b8"/>
+    <path d="M 196 152 Q 238 156 250 134 Q 232 118 198 126 Q 192 138 196 152 Z" fill="#4888b8"/>
+    <!-- wide head -->
+    <path d="M 96 118 Q 94 66 142 62 Q 190 60 190 110 Q 188 130 152 134 Q 112 138 96 118 Z" fill="#4888b8"/>
+    <!-- twin dark head fins -->
+    <path d="M 104 66 Q 96 28 116 18 Q 126 40 128 64 Q 116 60 104 66 Z" fill="#2c5070"/>
+    <path d="M 180 64 Q 188 26 168 16 Q 158 38 156 62 Q 168 58 180 64 Z" fill="#2c5070"/>
+    <!-- orange cheek gills -->
+    <path d="M 92 112 L 66 104 L 86 98 L 74 84 L 96 94 Z" fill="#f08030"/>
+    <path d="M 192 110 L 218 102 L 198 96 L 210 82 L 188 92 Z" fill="#f08030"/>
+  </g>
+  <!-- eyes -->
+  <ellipse cx="124" cy="90" rx="9" ry="12" fill="#f8a030"/>
+  <ellipse cx="162" cy="90" rx="9" ry="12" fill="#f8a030"/>
+  <ellipse cx="125" cy="92" rx="4" ry="8" fill="#1a1a1a"/>
+  <ellipse cx="163" cy="92" rx="4" ry="8" fill="#1a1a1a"/>
+  <!-- wide mouth -->
+  <path d="M 110 120 Q 142 130 176 120" fill="none" stroke="#142840" stroke-width="4" stroke-linecap="round"/>
+</svg>

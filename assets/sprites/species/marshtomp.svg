@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Marshtomp placeholder: upright blue amphibian, fin ridge, orange gills -->
+  <g stroke="#1c3050" stroke-width="5" stroke-linejoin="round">
+    <!-- tail fin -->
+    <path d="M 84 190 Q 44 184 38 152 Q 66 154 90 172 Z" fill="#88d0e8"/>
+    <!-- legs -->
+    <path d="M 104 238 L 100 188 L 128 184 L 126 238 Z" fill="#58a8d0"/>
+    <path d="M 158 238 L 152 186 L 180 182 L 178 238 Z" fill="#58a8d0"/>
+    <!-- torso -->
+    <path d="M 98 196 Q 90 120 138 114 Q 184 110 186 174 Q 188 200 156 204 Q 120 208 98 196 Z" fill="#58a8d0"/>
+    <!-- grey-blue belly -->
+    <path d="M 112 156 Q 140 146 174 156 L 172 192 Q 140 202 112 192 Z" fill="#b8d8e8"/>
+    <!-- arms -->
+    <path d="M 96 150 Q 62 152 50 134 Q 74 124 100 132 Z" fill="#58a8d0"/>
+    <path d="M 188 148 Q 222 148 234 130 Q 210 120 184 128 Z" fill="#58a8d0"/>
+    <!-- head -->
+    <path d="M 104 118 Q 102 74 140 70 Q 178 68 180 106 Q 180 126 150 130 Q 118 134 104 118 Z" fill="#58a8d0"/>
+    <!-- head fin ridge -->
+    <path d="M 124 72 Q 122 34 140 26 Q 158 36 154 72 Q 140 64 124 72 Z" fill="#88d0e8"/>
+    <!-- orange gill spikes -->
+    <path d="M 100 110 L 76 100 L 96 96 L 84 82 L 104 92 Z" fill="#f08030"/>
+    <path d="M 184 108 L 208 98 L 188 94 L 200 80 L 180 90 Z" fill="#f08030"/>
+  </g>
+  <!-- eyes -->
+  <ellipse cx="126" cy="94" rx="10" ry="13" fill="#1a1a1a"/>
+  <ellipse cx="160" cy="94" rx="10" ry="13" fill="#1a1a1a"/>
+  <circle cx="129" cy="90" r="3" fill="#ffffff"/>
+  <circle cx="163" cy="90" r="3" fill="#ffffff"/>
+</svg>

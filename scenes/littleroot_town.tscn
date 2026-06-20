@@ -1,0 +1,460 @@
+[gd_scene load_steps=45 format=3 uid="uid://littleroot_town_001"]
+
+; ============================================================
+; LittlerootTown -- 2.5D overworld, modeled on Emerald's Littleroot.
+;
+; Layout (z- = north / top of screen):
+;   NW: player's house        NE: rival's house
+;   Center-south: Birch's lab (BirchBag prop at the door)
+;   North end: tall-grass patch (GrassSpawner populates wild starters)
+;   South path: NpcTrainer (rival counter-pick) ; TrainingDummy behind lab
+;   Perimeter: tree hedges (StaticBody walls)
+;
+; Camera/lighting/collision patterns copied from test_map.tscn.
+; ============================================================
+
+; ---- External resources ---------------------------------------------------
+[ext_resource type="Script" path="res://scripts/camera_rig.gd" id="1_camera_script"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player_scene"]
+[ext_resource type="PackedScene" path="res://scenes/trainer/npc_trainer.tscn" id="3_npc_trainer"]
+[ext_resource type="PackedScene" path="res://scenes/ui/battle_ui.tscn" id="4_battle_ui"]
+[ext_resource type="PackedScene" path="res://scenes/battle/training_dummy_encounter.tscn" id="5_training_dummy"]
+[ext_resource type="PackedScene" path="res://scenes/ui/overworld_bag.tscn" id="6_overworld_bag"]
+[ext_resource type="PackedScene" path="res://scenes/littleroot/birch_bag.tscn" id="7_birch_bag"]
+[ext_resource type="PackedScene" path="res://scenes/ui/starter_select.tscn" id="8_starter_select"]
+[ext_resource type="Script" path="res://scripts/overworld/grass_spawner.gd" id="9_grass_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party_panel.tscn" id="10_party_panel"]
+[ext_resource type="Script" path="res://scripts/ui/overworld_toast.gd" id="11_overworld_toast"]
+[ext_resource type="Script" path="res://scripts/ui/overworld_battle_log.gd" id="12_overworld_battle_log"]
+[ext_resource type="Script" path="res://scripts/overworld/grass_field.gd" id="13_grass_field"]
+[ext_resource type="PackedScene" path="res://scenes/overworld/grass_tuft.tscn" id="14_grass_tuft"]
+
+; ---- Environment sub-resources ---------------------------------------------
+[sub_resource type="ProceduralSkyMaterial" id="1_sky_mat"]
+sky_top_color = Color(0.4, 0.6, 0.9, 1)
+sky_horizon_color = Color(0.8, 0.9, 1.0, 1)
+ground_bottom_color = Color(0.2, 0.2, 0.2, 1)
+ground_horizon_color = Color(0.4, 0.5, 0.4, 1)
+
+[sub_resource type="Sky" id="2_sky"]
+sky_material = SubResource("1_sky_mat")
+
+[sub_resource type="Environment" id="3_env"]
+background_mode = 2
+sky = SubResource("2_sky")
+ambient_light_source = 2
+ambient_light_energy = 0.5
+; HD-2D look: AgX filmic tonemap + bloom + soft depth fog ("diorama" haze).
+tonemap_mode = 3
+tonemap_white = 6.0
+ssao_enabled = false
+ssil_enabled = false
+sdfgi_enabled = false
+glow_enabled = true
+glow_intensity = 0.5
+glow_strength = 1.0
+glow_bloom = 0.15
+glow_blend_mode = 1
+glow_hdr_threshold = 0.95
+glow_hdr_scale = 2.0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.78, 0.86, 0.95, 1)
+fog_sun_scatter = 0.1
+fog_density = 0.012
+fog_aerial_perspective = 0.4
+fog_height = -2.0
+fog_height_density = 0.05
+
+; ---- Camera attributes: tilt-shift depth of field ("miniature" blur) --------
+[sub_resource type="CameraAttributesPractical" id="cam_attr_dof"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 24.0
+dof_blur_far_transition = 8.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 11.0
+dof_blur_near_transition = 4.0
+dof_blur_amount = 0.06
+
+; ---- Materials --------------------------------------------------------------
+[sub_resource type="StandardMaterial3D" id="4_mat_ground"]
+albedo_color = Color(0.45, 0.69, 0.37, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="5_mat_grass"]
+albedo_color = Color(0.18, 0.45, 0.22, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="6_mat_hedge"]
+albedo_color = Color(0.16, 0.38, 0.18, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="7_mat_wall"]
+albedo_color = Color(0.82, 0.72, 0.58, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="8_mat_roof_red"]
+albedo_color = Color(0.78, 0.25, 0.2, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="9_mat_roof_blue"]
+albedo_color = Color(0.25, 0.4, 0.75, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="10_mat_roof_lab"]
+albedo_color = Color(0.55, 0.5, 0.45, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="11_mat_fence"]
+albedo_color = Color(0.75, 0.66, 0.45, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="12_mat_trunk"]
+albedo_color = Color(0.45, 0.3, 0.18, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="13_mat_treetop"]
+albedo_color = Color(0.2, 0.5, 0.22, 1.0)
+
+; ---- Meshes -----------------------------------------------------------------
+[sub_resource type="PlaneMesh" id="14_mesh_ground"]
+size = Vector2(28.0, 32.0)
+
+[sub_resource type="PlaneMesh" id="15_mesh_grass"]
+size = Vector2(8.0, 5.0)
+
+[sub_resource type="BoxMesh" id="16_mesh_hedge_ns"]
+size = Vector3(28.0, 2.0, 1.0)
+
+[sub_resource type="BoxMesh" id="17_mesh_hedge_ew"]
+size = Vector3(1.0, 2.0, 32.0)
+
+[sub_resource type="BoxMesh" id="18_mesh_house"]
+size = Vector3(5.0, 3.0, 4.0)
+
+[sub_resource type="PrismMesh" id="19_mesh_house_roof"]
+size = Vector3(5.4, 1.4, 4.4)
+
+[sub_resource type="BoxMesh" id="20_mesh_lab"]
+size = Vector3(7.0, 3.5, 5.0)
+
+[sub_resource type="PrismMesh" id="21_mesh_lab_roof"]
+size = Vector3(7.4, 1.4, 5.4)
+
+[sub_resource type="BoxMesh" id="22_mesh_fence"]
+size = Vector3(3.0, 0.8, 0.3)
+
+[sub_resource type="CylinderMesh" id="23_mesh_trunk"]
+top_radius = 0.25
+bottom_radius = 0.3
+height = 1.2
+
+[sub_resource type="SphereMesh" id="24_mesh_treetop"]
+radius = 0.9
+height = 1.8
+
+; ---- Collision shapes ---------------------------------------------------------
+[sub_resource type="BoxShape3D" id="25_shape_ground"]
+size = Vector3(28.0, 0.1, 32.0)
+
+[sub_resource type="BoxShape3D" id="26_shape_hedge_ns"]
+size = Vector3(28.0, 2.0, 1.0)
+
+[sub_resource type="BoxShape3D" id="27_shape_hedge_ew"]
+size = Vector3(1.0, 2.0, 32.0)
+
+[sub_resource type="BoxShape3D" id="28_shape_house"]
+size = Vector3(5.0, 3.0, 4.0)
+
+[sub_resource type="BoxShape3D" id="29_shape_lab"]
+size = Vector3(7.0, 3.5, 5.0)
+
+[sub_resource type="BoxShape3D" id="30_shape_fence"]
+size = Vector3(3.0, 0.8, 0.3)
+
+[sub_resource type="BoxShape3D" id="31_shape_tree"]
+size = Vector3(1.0, 2.4, 1.0)
+
+; ===========================================================
+; SCENE NODES
+; ===========================================================
+
+[node name="LittlerootTown" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("3_env")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0.0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 8, 0)
+light_color = Color(1.0, 0.97, 0.88, 1)
+light_energy = 1.3
+shadow_enabled = true
+
+; ---- Ground -----------------------------------------------------------------
+[node name="Ground" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("14_mesh_ground")
+surface_material_override/0 = SubResource("4_mat_ground")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+shape = SubResource("25_shape_ground")
+
+; ---- Tall grass visual (no collision -- walkable) ---------------------------
+[node name="TallGrass" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -12.5)
+mesh = SubResource("15_mesh_grass")
+surface_material_override/0 = SubResource("5_mat_grass")
+
+; ---- Perimeter tree hedges ---------------------------------------------------
+[node name="Hedges" type="Node3D" parent="."]
+
+[node name="HedgeN" type="StaticBody3D" parent="Hedges"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -15.5)
+collision_layer = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Hedges/HedgeN"]
+mesh = SubResource("16_mesh_hedge_ns")
+surface_material_override/0 = SubResource("6_mat_hedge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/HedgeN"]
+shape = SubResource("26_shape_hedge_ns")
+
+[node name="HedgeS" type="StaticBody3D" parent="Hedges"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 15.5)
+collision_layer = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Hedges/HedgeS"]
+mesh = SubResource("16_mesh_hedge_ns")
+surface_material_override/0 = SubResource("6_mat_hedge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/HedgeS"]
+shape = SubResource("26_shape_hedge_ns")
+
+[node name="HedgeW" type="StaticBody3D" parent="Hedges"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 1.0, 0)
+collision_layer = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Hedges/HedgeW"]
+mesh = SubResource("17_mesh_hedge_ew")
+surface_material_override/0 = SubResource("6_mat_hedge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/HedgeW"]
+shape = SubResource("27_shape_hedge_ew")
+
+[node name="HedgeE" type="StaticBody3D" parent="Hedges"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 1.0, 0)
+collision_layer = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Hedges/HedgeE"]
+mesh = SubResource("17_mesh_hedge_ew")
+surface_material_override/0 = SubResource("6_mat_hedge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hedges/HedgeE"]
+shape = SubResource("27_shape_hedge_ew")
+
+; ---- Player's house (NW, red roof) -------------------------------------------
+[node name="PlayerHouse" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.5, -9)
+collision_layer = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayerHouse"]
+mesh = SubResource("18_mesh_house")
+surface_material_override/0 = SubResource("7_mat_wall")
+
+[node name="Roof" type="MeshInstance3D" parent="PlayerHouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("19_mesh_house_roof")
+surface_material_override/0 = SubResource("8_mat_roof_red")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerHouse"]
+shape = SubResource("28_shape_house")
+
+; ---- Rival's house (NE, blue roof) --------------------------------------------
+[node name="RivalHouse" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.5, -9)
+collision_layer = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RivalHouse"]
+mesh = SubResource("18_mesh_house")
+surface_material_override/0 = SubResource("7_mat_wall")
+
+[node name="Roof" type="MeshInstance3D" parent="RivalHouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("19_mesh_house_roof")
+surface_material_override/0 = SubResource("9_mat_roof_blue")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RivalHouse"]
+shape = SubResource("28_shape_house")
+
+; ---- Birch's lab (south-center) ------------------------------------------------
+[node name="BirchLab" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 7)
+collision_layer = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BirchLab"]
+mesh = SubResource("20_mesh_lab")
+surface_material_override/0 = SubResource("7_mat_wall")
+
+[node name="Roof" type="MeshInstance3D" parent="BirchLab"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
+mesh = SubResource("21_mesh_lab_roof")
+surface_material_override/0 = SubResource("10_mat_roof_lab")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BirchLab"]
+shape = SubResource("29_shape_lab")
+
+; ---- Fences along the central path ---------------------------------------------
+[node name="FenceW" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.4, 0)
+collision_layer = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FenceW"]
+mesh = SubResource("22_mesh_fence")
+surface_material_override/0 = SubResource("11_mat_fence")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FenceW"]
+shape = SubResource("30_shape_fence")
+
+[node name="FenceE" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.4, 0)
+collision_layer = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FenceE"]
+mesh = SubResource("22_mesh_fence")
+surface_material_override/0 = SubResource("11_mat_fence")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FenceE"]
+shape = SubResource("30_shape_fence")
+
+; ---- Interior trees --------------------------------------------------------------
+[node name="Trees" type="Node3D" parent="."]
+
+[node name="Tree1" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, -2)
+collision_layer = 1
+
+[node name="Trunk" type="MeshInstance3D" parent="Trees/Tree1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("23_mesh_trunk")
+surface_material_override/0 = SubResource("12_mat_trunk")
+
+[node name="Top" type="MeshInstance3D" parent="Trees/Tree1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+mesh = SubResource("24_mesh_treetop")
+surface_material_override/0 = SubResource("13_mat_treetop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("31_shape_tree")
+
+[node name="Tree2" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -2)
+collision_layer = 1
+
+[node name="Trunk" type="MeshInstance3D" parent="Trees/Tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("23_mesh_trunk")
+surface_material_override/0 = SubResource("12_mat_trunk")
+
+[node name="Top" type="MeshInstance3D" parent="Trees/Tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+mesh = SubResource("24_mesh_treetop")
+surface_material_override/0 = SubResource("13_mat_treetop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("31_shape_tree")
+
+[node name="Tree3" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 8)
+collision_layer = 1
+
+[node name="Trunk" type="MeshInstance3D" parent="Trees/Tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("23_mesh_trunk")
+surface_material_override/0 = SubResource("12_mat_trunk")
+
+[node name="Top" type="MeshInstance3D" parent="Trees/Tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+mesh = SubResource("24_mesh_treetop")
+surface_material_override/0 = SubResource("13_mat_treetop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("31_shape_tree")
+
+[node name="Tree4" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 8)
+collision_layer = 1
+
+[node name="Trunk" type="MeshInstance3D" parent="Trees/Tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("23_mesh_trunk")
+surface_material_override/0 = SubResource("12_mat_trunk")
+
+[node name="Top" type="MeshInstance3D" parent="Trees/Tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+mesh = SubResource("24_mesh_treetop")
+surface_material_override/0 = SubResource("13_mat_treetop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("31_shape_tree")
+
+; ---- Grass spawner (wild starters wander the patch) ---------------------------
+[node name="GrassSpawner" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12.5)
+script = ExtResource("9_grass_spawner")
+patch_extents = Vector2(3.5, 2.0)
+
+; ---- Swaying grass tufts (decorative, fills the same patch) --------------------
+[node name="GrassField" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -12.5)
+script = ExtResource("13_grass_field")
+tuft_scene = ExtResource("14_grass_tuft")
+extents = Vector2(3.8, 2.3)
+count = 60
+
+; ---- Birch's bag (starter selection) ------------------------------------------
+[node name="BirchBag" parent="." instance=ExtResource("7_birch_bag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+; ---- NPC trainer (rival counter-pick, south path) ------------------------------
+[node name="NpcTrainer" parent="." instance=ExtResource("3_npc_trainer")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 11)
+use_rival_species = true
+trainer_level = 7
+
+; ---- Training dummy (behind the lab) -------------------------------------------
+[node name="TrainingDummy" parent="." instance=ExtResource("5_training_dummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 12)
+
+; ---- UI layers -------------------------------------------------------------------
+[node name="BattleUI" parent="." instance=ExtResource("4_battle_ui")]
+
+[node name="OverworldBag" parent="." instance=ExtResource("6_overworld_bag")]
+
+[node name="StarterSelect" parent="." instance=ExtResource("8_starter_select")]
+
+[node name="PartyPanel" parent="." instance=ExtResource("10_party_panel")]
+
+[node name="OverworldToast" type="CanvasLayer" parent="."]
+script = ExtResource("11_overworld_toast")
+
+[node name="OverworldBattleLog" type="CanvasLayer" parent="."]
+script = ExtResource("12_overworld_battle_log")
+
+; ---- Player (spawns outside the player's house) ----------------------------------
+[node name="Player" parent="." instance=ExtResource("2_player_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -5)
+
+; ---- Camera rig (identical angle to test_map) -------------------------------------
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_camera_script")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+; Perspective + long lens (low FOV) pulled back along the same view ray gives the
+; compressed "HD-2D diorama" depth while keeping the original framing/angle.
+transform = Transform3D(1, 0, 0,  0, 0.6427876, 0.7660444,  0, -0.7660444, 0.6427876,  0, 13.4, 11.1)
+projection = 0
+fov = 32.0
+near = 0.1
+far = 100.0
+attributes = SubResource("cam_attr_dof")
+current = true
